@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CSMU AR Navigation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+<script src="https://cdn.rawgit.com/jeromeetienne/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+</head>
+<body style="margin:0; overflow:hidden;">
+
+<a-scene embedded arjs='sourceType: webcam;'>
+  
+  <!-- Marker -->
+  <a-marker preset="hiro">
+
+    <!-- 3D Arrow -->
+    <a-box position="0 0.5 0" depth="0.2" height="0.2" width="1"
+           material="color: blue"></a-box>
+
+    <!-- Floating Building Info -->
+    <a-entity position="0 1 0"
+      text="value: CSMU Main Building\nFloors: 4\nBranches: CS, Mech, Civil; 
+            color: yellow; align: center;">
+    </a-entity>
+
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "CSMU": {
+    "floors": 4,
+    "branches": ["CS", "Mechanical", "Civil"],
+    "rooms": {
+      "101": "Dr Sharma (CS)",
+      "205": "Prof Verma (Mech)"
+    }
+  }
+}

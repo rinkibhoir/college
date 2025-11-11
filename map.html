@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CSMU 3D Campus Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet"/>
+<script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
+
+<style>
+#map { height: 100vh; width: 100%; }
+.popup-btn{
+  padding:8px; background:#007bff; color:white;
+  border-radius:6px; text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+<div id="map"></div>
+
+<script>
+// Center on CSMU
+var lat = 18.988615;
+var lon = 73.119142;
+
+var map = new maplibregl.Map({
+  container: 'map',
+  style: {
+    "version": 8,
+    "sources": {
+      "osm": {
+        "type": "raster",
+        "tiles": ["https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        "tileSize": 256
+      }
+    },
+    "layers": [{
+      "id": "osm",
+      "type": "raster",
+      "source": "osm"
+    }]
+  },
+  center: [lon, lat],
+  zoom: 17
+});
+
+// Add a marker for CSMU Main Building
+var popupHTML = `
+<b>CSMU Main Building</b><br>
+Branch: Multiple<br>
+Floors: 4<br>
+<a class='popup-btn' href='ar.html?building=CSMU'>Start AR Navigation</a>
+`;
+
+new maplibregl.Marker({color:"red"})
+  .setLngLat([lon, lat])
+  .setPopup(new maplibregl.Popup().setHTML(popupHTML))
+  .addTo(map);
+
+</script>
+</body>
+</html>
